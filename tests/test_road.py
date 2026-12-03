@@ -1,6 +1,7 @@
 from quarter_car.loader import load_sim, load_json
 from quarter_car.scenarios import time_vector, make_road
 import numpy as np
+import pytest
 from numpy.testing import assert_allclose
 
 
@@ -48,8 +49,25 @@ def test_rough_matlab_matching(ref_dir, scen_conf, rough_scenario_comp):
   matlab_sim = load_sim(ref_dir,"rough","passive")
   scen_dt = scen_conf["sim"]["dt"]
 
-  _,py_sim_zrdot = make_road("rough",scen_conf["scenarios"]["rough"],scen_dt, comps = rough_scenario_comp)
+  _,py_sim_zrdot = make_road("rough",scen_conf["scenarios"]["rough"],
+                             scen_dt, comps = rough_scenario_comp)
   N = 10# Downsampling effect from matlab
 
   assert len(py_sim_zrdot[::N]) == len(matlab_sim["zr_dot"])
   assert_allclose(py_sim_zrdot[::N], matlab_sim["zr_dot"], rtol = 1e-6, atol = 1e-9)
+
+@pytest.mark.parametrize("scenario,downsampling",[
+                          ("ramp",1),
+                          ("bump",1),
+                          ("rough",10),
+  ],ids = ["ramp","bump","rough"])
+def test_road_matches(ref_dir,scen_conf, rough_scenario_comp, scenario, downsampling):
+    matlab_sim = load_sim(ref_dir,scenario,"passive")
+    scen_dt = scen_conf["sim"]["dt"]
+
+    t,py_sim_zrdot = make_road(scenario, scen_conf["scenarios"][scenario],
+                               scen_dt, rough_scenario_comp if scenario == "rough" else None)
+
+    assert len(py_sim_zrdot[::downsampling]) == len(matlab_sim["zr_dot"])
+    assert_allclose(t[::downsampling], matlab_sim["t"], rtol = 1e-6, atol = 1e-9)
+    assert_allclose(py_sim_zrdot[::downsampling], matlab_sim["zr_dot"], rtol = 1e-6, atol = 1e-9)
