@@ -31,6 +31,18 @@ def ramp_velocity(t, height, length, speed, start_time):
     zr_dot[on_ramp] = (height/length) * speed
     return zr_dot
 
+def rough_velocity(t, speed, freqs, amps, phases):
+    """Road vertical velocity (m/s) as a sum of harmonics.
+    freqs: spatial frequencies n_i (cycles/m); amps: A_i (m); phases: phi_i (rad).
+    z_r(t)     =  sum_i A_i cos(2 pi n_i v t + phi_i)
+    z_r_dot(t) = -sum_i A_i 2 pi n_i v sin(2 pi n_i v t + phi_i)
+    """
+    x = speed * t                                  # distance travelled (m)
+    zr_dot = np.zeros_like(t)
+    for n_i, a_i, phi_i in zip(freqs, amps, phases):
+        zr_dot -= a_i * 2 * np.pi * n_i * speed * np.sin(2 * np.pi * n_i * x + phi_i)
+    return zr_dot
+
 def make_road(name, sc, dt, comps=None):
     """Return (t, zr_dot) for one scenario. sc is that scenario's config dictionary."""
     t = time_vector(sc["t_end"], dt)
@@ -40,6 +52,16 @@ def make_road(name, sc, dt, comps=None):
     elif name == "ramp":
         zr_dot = ramp_velocity(t, sc["height_m"], sc["length_m"],
                                sc["speed_mps"], sc["lead_in_s"])
+    elif name == "rough":
+        if comps is None:
+            raise ValueError("the rough scenario needs the road components")
+        zr_dot = rough_velocity(
+            t,
+            sc["speed_mps"],
+            np.asarray(comps["n_cycles_per_m"], dtype=float),
+            np.asarray(comps["amplitude_m"], dtype=float),
+            np.asarray(comps["phase_rad"], dtype=float),
+        )
     else:
         raise ValueError(f"unsupported scenario: {name}")
     return t, zr_dot
