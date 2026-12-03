@@ -2,7 +2,10 @@ from quarter_car.loader import *
 
 # This test suite is responsible for the testing of correct functioning of the fixtures in conftest.py
 def test_plant_shape(plant):
-    assert plant["A"].shape == (4,4)
+    A = np.array(plant["A"])
+    B = np.array(plant["B_u"])
+    assert A.shape == (4,4)
+    assert B.shape == (4,)
 
 def test_K_shape(K):
     assert K.shape==(1,4)
@@ -19,8 +22,8 @@ def test_rough_road(rough_scenario_comp):
     assert len(freq)==len(phase)==len(amp)
 
 def test_feedback_eigs(plant,K):
-    A = plant["A"]
-    B_u = plant["B_u"]
+    A = np.array(plant["A"])
+    B_u = np.array(plant["B_u"]).reshape(-1,1)
 
     feedback = A - B_u @ K
     eigs = np.linalg.eigvals(feedback)

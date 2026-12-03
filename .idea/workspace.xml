@@ -5,8 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="8c88e57c-7141-4fba-8588-499e0ffd2dfc" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/tests/test_plant.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_road.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_road.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/quarter_car/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/quarter_car/loader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/quarter_car/plant.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/quarter_car/plant.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_fixtures.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_fixtures.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -15,6 +18,13 @@
   </component>
   <component name="EmbeddingIndexingInfo">
     <option name="cachedIndexableFilesCount" value="48" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
