@@ -5,11 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="8c88e57c-7141-4fba-8588-499e0ffd2dfc" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/tests/test_plant.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/quarter_car/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/quarter_car/loader.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/quarter_car/plant.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/quarter_car/plant.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_fixtures.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_fixtures.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_plant.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_plant.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -17,7 +15,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="48" />
+    <option name="cachedIndexableFilesCount" value="49" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -61,7 +59,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-python-sdk-2653e85de345-6d6dccd035ac-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-253.31033.139" />
+        <option value="bundled-python-sdk-a7c6da21df56-6d6dccd035ac-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-253.33813.122" />
       </set>
     </attachedChunks>
   </component>

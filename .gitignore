@@ -206,3 +206,4 @@ codegen/
 Thumbs.db
 .idea/workspace.xml
 /scratch/
+/.idea
